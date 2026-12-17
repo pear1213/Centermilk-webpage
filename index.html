@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center Milk redesign</title>
+<meta name="claude:search" content="A redesigned, animated homepage with a company and farm story with photos, for a Thai fresh milk collection centre, written in Thai. An illustrated farm hero with grazing cows, a spinning windmill and drifting clouds, then the farm-to-bag story, three delivery trucks, a list of branches and dealers that each open to show contact details, four dairy products shown with the shop's own photos, a photo gallery, milk knowledge cards with storage and boiling steps, uses for the milk contact details and a contact form. Bright butter yellow, milk white and brand blue, with an evening farm scene in dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf6,#0e1730);
+--ink:light-dark(#1c2340,#f3efe4);
+--soft:light-dark(#4a5276,#b9c0dc);
+--butter:#f6c453;
+--butter2:light-dark(#fde9b4,#2a2f52);
+--blue:light-dark(#3150a8,#9db3ff);
+--blue-deep:light-dark(#22397d,#0a1228);
+--milk:light-dark(#ffffff,#18244a);
+--line:light-dark(#e9e2cf,#2b3866);
+--sky1:light-dark(#9fdcee,#0b1636);
+--sky2:light-dark(#fff3c9,#3a3f78);
+--hill1:light-dark(#b9d8e8,#2a3a6e);
+--hill2:light-dark(#9cc7dc,#223061);
+--grass1:light-dark(#b9dd6a,#3d5e3a);
+--grass2:light-dark(#8cc152,#2f4d30);
+--grass3:light-dark(#79b043,#263f28);
+--barn:light-dark(#c9483b,#7d3a40);
+--sun:light-dark(#ffd75e,#f4f1d9);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Noto Sans Thai",sans-serif;font-weight:700;line-height:1.12;margin:0}
+h2{font-size:clamp(30px,4.2vw,48px)}
+p{margin:0}
+a{color:inherit}
+svg{display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:block;flex:none}.logo img{height:44px;width:auto;display:block}
+.logo b{font-family:"Noto Sans Thai";font-weight:600;font-size:23px;color:var(--butter);-webkit-text-stroke:1.4px var(--blue-deep);paint-order:stroke fill;letter-spacing:.5px}
+.logo b i{font-style:normal;color:var(--milk)}
+.logo small{font-family:"Noto Sans Thai";font-size:13px;color:var(--blue);margin-top:3px}
+nav{display:flex;gap:2px;margin-inline:auto;flex-wrap:nowrap;white-space:nowrap}
+nav a{text-decoration:none;padding:6px 14px;border-radius:999px;font-size:15px;color:var(--soft);border:2px solid transparent;transition:.25s}
+nav a.on{border-color:var(--blue);color:var(--blue);background:var(--milk);font-weight:600}
+nav a:hover{background:var(--butter2);color:var(--ink)}
+.call{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;min-height:44px}
+.call:hover{transform:translateY(-2px)}
+.call svg{width:18px;height:18px}
+@media(max-width:980px){nav{display:none}header .wrap{justify-content:space-between}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 70%);min-height:min(92vh,820px);overflow:hidden;display:flex;flex-direction:column}
+.hero .copy{position:relative;z-index:3;padding:clamp(36px,6vw,80px) max(5vw,16px) 0;max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(46px,8.5vw,108px);font-weight:600;line-height:.95;color:var(--butter);-webkit-text-stroke:clamp(2px,.35vw,4px) var(--blue-deep);paint-order:stroke fill;letter-spacing:1px}
+.hlogo{width:min(560px,100%);height:auto;display:block;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(34,57,125,.18))}
+.hero h1 .drop{display:inline-block;animation:bob 3s ease-in-out infinite}
+.tag{display:inline-block;margin-top:14px;font-family:"Noto Sans Thai";font-size:clamp(20px,2.6vw,30px);color:var(--blue-deep);background:var(--milk);padding:4px 18px;border-radius:999px;box-shadow:0 4px 0 var(--blue-deep)}
+:root:where([data-theme=dark]) .tag{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:var(--ink)}}
+.lead{margin-top:20px;font-size:clamp(16.5px,1.6vw,19px);max-width:34em;color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-family:"Noto Sans Thai";font-size:17px;text-decoration:none;border:2.5px solid var(--blue-deep);background:var(--butter);color:#1c2340;box-shadow:0 5px 0 var(--blue-deep);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--blue-deep)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blue-deep)}
+.btn.alt{background:var(--milk);color:var(--ink)}
+.scene{position:relative;flex:1;min-height:340px;margin-top:-40px}
+.scene svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%;overflow:visible}
+
+/* svg anims */
+.cloud{animation:drift linear infinite}
+.blades{transform-origin:0 0;animation:spin 6s linear infinite}
+.rays{transform-origin:0 0;animation:spin 40s linear infinite}
+.tail{transform-box:fill-box;transform-origin:100% 0;animation:swish 2.4s ease-in-out infinite}
+.head{transform-box:fill-box;transform-origin:10% 20%;animation:graze 5s ease-in-out infinite}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+.night{display:none}
+:root[data-theme=dark] .day{display:none}:root[data-theme=dark] .night{display:inline}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day{display:none}:root:not([data-theme=light]) .night{display:inline}}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1500px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes swish{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes graze{0%,40%,100%{transform:rotate(0)}55%,85%{transform:rotate(22deg)}}
+@keyframes sway{0%,100%{transform:skewX(-6deg)}50%{transform:skewX(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* ticker */
+.ticker{background:var(--blue-deep);color:#fff;overflow:hidden;padding:14px 0;border-block:3px solid var(--butter)}
+:root[data-theme=dark] .ticker{background:#1d2c63}
+.track{display:flex;gap:40px;width:max-content;animation:tick 30s linear infinite;font-family:"Noto Sans Thai";font-size:clamp(18px,2vw,24px)}
+.track span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+.track span::after{content:"";width:14px;height:18px;background:var(--butter);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:path("M7 0 C7 0 0 9 0 12 a7 6 0 0 0 14 0 C14 9 7 0 7 0z")}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* journey */
+.journey{background:var(--bg)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.intro p{color:var(--soft);font-size:17px}
+.intro em{font-style:normal;color:var(--blue);font-weight:600}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.pipe{position:absolute;left:6%;right:6%;top:46px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.pipe::after{content:"";position:absolute;inset:0;width:30%;border-radius:9px;background:linear-gradient(90deg,transparent,var(--butter),transparent);animation:flow 3.2s linear infinite}
+@keyframes flow{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.step{position:relative;text-align:center}
+.ico{width:100px;height:100px;margin:0 auto 18px;border-radius:50%;background:var(--milk);border:3px solid var(--blue-deep);display:grid;place-items:center;box-shadow:0 6px 0 var(--blue-deep);transition:transform .3s}
+:root[data-theme=dark] .ico{border-color:var(--blue)}
+.step:hover .ico{transform:translateY(-6px) rotate(-6deg)}
+.ico svg{width:56px;height:56px}
+.step h3{font-size:21px}
+.step p{color:var(--soft);font-size:15.5px;margin-top:6px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.pipe{display:none}}
+
+/* products */
+.products{background:var(--butter);color:#1c2340}
+:root[data-theme=dark] .products{background:#2a2f52;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .products{background:#2a2f52;color:var(--ink)}}
+.products .head2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.products .head2 p{max-width:30em;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.grid{grid-template-columns:minmax(0,1fr)}.card .art{aspect-ratio:1}}
+.card{background:var(--milk);color:var(--ink);border:3px solid #1c2340;border-radius:28px;padding:20px 20px 22px;box-shadow:0 8px 0 #1c2340;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+:root[data-theme=dark] .card{border-color:#0a1228;box-shadow:0 8px 0 #0a1228}
+.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 16px 0 #1c2340}
+.card .art{aspect-ratio:4/5;border-radius:20px;background:var(--butter2);overflow:hidden}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .art img{transform:scale(1.07)}
+.card h3{font-size:22px;margin-top:16px}
+.card .size{display:inline-block;margin-top:8px;font-family:"Noto Sans Thai";font-size:15px;color:var(--blue);background:var(--butter2);padding:2px 12px;border-radius:999px;align-self:start}
+.card p{margin-top:10px;color:var(--soft);font-size:15.5px;flex:1}
+.card a{margin-top:14px;font-family:"Noto Sans Thai";color:var(--blue);text-decoration:none;font-size:16px}
+.card a:hover{text-decoration:underline}
+.steam{animation:rise 2.6s ease-in infinite;opacity:0}
+.steam:nth-child(2){animation-delay:.9s}.steam:nth-child(3){animation-delay:1.7s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-24px)}}
+
+/* uses */
+.uses{background:var(--bg)}
+.uses .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.uses .wrap{grid-template-columns:minmax(0,1fr)}}
+.bigq{font-family:"Noto Sans Thai";font-size:clamp(30px,4vw,46px);line-height:1.15;color:var(--blue)}
+.uses .wrap>div>p{margin-top:16px;color:var(--soft);font-size:17px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{background:var(--milk);border:2px solid var(--line);border-radius:24px;padding:18px 14px;text-align:center;font-family:"Noto Sans Thai";font-size:18px;transition:.3s}
+.chip:hover{border-color:var(--butter);transform:translateY(-4px)}
+.chip svg{width:64px;height:64px;margin:0 auto 8px}
+.chip:nth-child(odd) svg{animation:bob 3.4s ease-in-out infinite}
+.chip:nth-child(even) svg{animation:bob 3.4s ease-in-out 1.2s infinite}
+
+.gallery{background:var(--bg);padding-top:0}
+.gallery .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.gallery .wrap{grid-template-columns:minmax(0,1fr)}}
+.ph{margin:0;border-radius:28px;overflow:hidden;border:3px solid #1c2340;box-shadow:0 8px 0 #1c2340;background:#fff}
+.ph img{display:block;width:100%;height:auto;transition:transform .6s}
+.ph:hover img{transform:scale(1.04)}
+.b1{transform:rotate(-1.2deg)}.b2{transform:rotate(1.5deg)}
+.know{background:var(--butter2)}
+.kcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+@media(max-width:900px){.kcards{grid-template-columns:minmax(0,1fr)}}
+.kc{background:var(--milk);border:3px solid #1c2340;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 #1c2340;display:flex;flex-direction:column;transition:transform .25s}
+:root[data-theme=dark] .kc,:root[data-theme=dark] .kpic{border-color:#0a1228;box-shadow:0 8px 0 #0a1228}
+.kc:hover{transform:translateY(-6px)}
+.kc .pic{aspect-ratio:4/3;overflow:hidden;background:#e8e8e8}
+.kc .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.kc .pic.fit img{object-fit:contain}
+.kc .tx{padding:18px 20px 22px}
+.kc h3{font-size:23px;color:var(--blue)}
+.kc .tag2{display:inline-block;margin-top:6px;font-family:"Noto Sans Thai";font-size:14px;padding:2px 12px;border-radius:999px;background:var(--butter);color:#1c2340}
+.klist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.klist li{position:relative;padding-inline-start:22px;font-size:16px}
+.klist li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 2px var(--blue)}
+.kblock{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+.kblock.rev .kpic{order:2}
+@media(max-width:760px){.kblock{grid-template-columns:minmax(0,1fr)}.kblock.rev .kpic{order:0}}
+.kpic{margin:0;border:3px solid #1c2340;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 #1c2340;aspect-ratio:1;max-width:460px}
+.kpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.kpic:hover img{transform:scale(1.05)}
+.kblock h3{font-size:clamp(24px,3vw,34px)}
+.kblock .klist li{font-size:17px}
+.ksteps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:k}
+.ksteps li{counter-increment:k;position:relative;background:var(--milk);border-radius:18px;padding:14px 16px 14px 64px;font-size:17px;min-height:58px}
+.ksteps li::before{content:counter(k);position:absolute;left:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--bg);font-family:"Noto Sans Thai";font-weight:600}
+/* about */
+.about{background:var(--blue-deep);color:#f3efe4;position:relative;overflow:hidden}
+:root[data-theme=dark] .about{background:#16224a}
+.ahead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.ahead{grid-template-columns:minmax(0,1fr)}}
+.about h2{color:var(--butter)}
+.about p{margin-top:16px;font-size:17px;color:#dfe4f5}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fact{border:2px solid rgba(255,255,255,.18);border-radius:24px;padding:22px}
+.fact b{display:block;font-family:"Noto Sans Thai";font-weight:500;font-size:clamp(26px,3vw,36px);color:var(--butter);line-height:1.1}
+.ahead .fact{padding:20px 22px}.ahead .fact b{font-size:clamp(28px,3.2vw,40px)}
+.about.old .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.about.old .wrap{grid-template-columns:minmax(0,1fr)}}
+.fact>span{font-size:15px;color:#c9d0ea}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(32px,5vw,56px)}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:3px solid rgba(255,255,255,.15)}
+.strip figure:nth-child(odd){transform:translateY(10px)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.strip figure:hover img{transform:scale(1.08)}
+.farm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:clamp(48px,7vw,88px)}
+@media(max-width:860px){.farm{grid-template-columns:minmax(0,1fr)}}
+.fcard{background:var(--milk);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:0 8px 0 var(--butter)}
+.fcard h3{font-size:clamp(26px,3vw,36px);color:var(--blue)}
+.fcard p{color:var(--soft)}
+.fsign{margin:0;border-radius:28px;overflow:hidden;border:3px solid var(--butter);transform:rotate(1.5deg)}
+.fsign img{width:100%;height:auto;display:block}
+.ship{background:var(--milk)}
+.shiphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.shiphead p{color:var(--soft);font-size:17px}
+@media(max-width:760px){.shiphead{grid-template-columns:minmax(0,1fr)}}
+.road{position:relative;height:64px;margin:28px 0 8px;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:0;border-top:4px dashed var(--line)}
+.vroom{position:absolute;bottom:4px;width:110px;height:auto;animation:drive 9s linear infinite}
+@keyframes drive{from{left:-130px}to{left:100%}}
+.trucks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.trucks{grid-template-columns:minmax(0,1fr)}}
+.truck{background:var(--bg);border:3px solid #1c2340;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 #1c2340;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+:root[data-theme=dark] .truck{border-color:#0a1228;box-shadow:0 8px 0 #0a1228}
+.truck:hover{transform:translateY(-8px);box-shadow:0 16px 0 #1c2340}
+.truck .pic{aspect-ratio:4/3;overflow:hidden;position:relative}
+.truck .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.truck:hover .pic img{transform:scale(1.06) translateX(-8px)}
+.cap{position:absolute;left:14px;top:14px;background:var(--butter);color:#1c2340;font-family:"Noto Sans Thai";font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1;padding:10px 16px;border-radius:18px;border:3px solid #1c2340}
+.truck .tx{padding:18px 20px 22px}
+.truck h3{font-size:21px}
+.truck p{margin-top:8px;color:var(--soft);font-size:16px}
+.branches{background:var(--bg)}
+.tblwrap{margin-top:36px;border:3px solid #1c2340;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 #1c2340;background:var(--milk)}
+:root[data-theme=dark] .tblwrap{border-color:#0a1228;box-shadow:0 8px 0 #0a1228}
+.bhead,.brow summary{display:grid;grid-template-columns:minmax(190px,1.1fr) minmax(0,2fr) minmax(170px,1.1fr) 150px;gap:16px;align-items:center;padding:14px 20px}
+.bhead{background:var(--butter2);font-family:"Noto Sans Thai";color:var(--blue);font-size:15px}
+.bgrp{background:var(--butter);color:#1c2340;font-family:"Noto Sans Thai";font-size:clamp(18px,2vw,21px);padding:12px 20px}
+.brow{border-top:1px solid var(--line)}
+.brow summary{list-style:none;cursor:pointer;transition:background .2s}
+.brow summary::-webkit-details-marker{display:none}
+.brow summary:hover{background:color-mix(in srgb,var(--butter) 14%,transparent)}
+.brow summary:focus-visible{outline:3px solid var(--butter);outline-offset:-3px}
+.bname{display:flex;align-items:center;gap:10px;font-family:"Noto Sans Thai";font-weight:500;font-size:17px;white-space:nowrap}
+.num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:13px;font-weight:600}
+.bloc small{display:block;color:#c9483b;font-weight:600;font-size:14px}
+.btime small{display:block;color:var(--soft);font-size:13.5px}
+.bbtn{justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;border:2px solid var(--blue);color:var(--blue);font-family:"Noto Sans Thai";font-size:15px;white-space:nowrap;transition:.2s}
+.bbtn::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.brow[open] .bbtn{background:var(--blue);color:var(--bg)}
+.brow[open] .bbtn::after{transform:rotate(-135deg) translateY(-2px)}
+.bc{display:flex;flex-wrap:wrap;gap:12px;padding:4px 20px 18px;animation:up .35s ease both}
+.chipc{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 16px;text-decoration:none;min-height:48px}
+a.chipc:hover{border-color:var(--blue)}
+.chipc svg{width:28px;height:28px;flex:none}
+.chipc small{display:block;color:var(--soft);font-size:13px;line-height:1.2}
+.chipc b{font-weight:600;font-size:16px}
+@media(max-width:860px){.bhead{display:none}.brow summary{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px}.bname{grid-column:1}.bbtn{grid-column:2;grid-row:1}.bloc,.btime{grid-column:1/-1;padding-inline-start:40px;font-size:15px}.bc{padding:0 16px 16px 56px}}
+.cform{margin-top:26px;background:var(--milk);border:3px solid #1c2340;border-radius:28px;box-shadow:0 8px 0 #1c2340;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+:root[data-theme=dark] .cform{border-color:#0a1228;box-shadow:0 8px 0 #0a1228}
+@media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
+.cform .fnote,.cform .full{grid-column:1/-1}
+.fnote{color:var(--soft);font-size:15.5px;margin:0}
+.fg{display:grid;gap:6px}
+.fg label{font-family:"Noto Sans Thai";font-size:15px}
+.fg label i{font-style:normal;color:#c9483b}
+.fg input,.fg textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px;width:100%;transition:border-color .2s,box-shadow .2s}
+.fg textarea{resize:vertical;min-height:110px}
+.fg input:focus,.fg textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.fg.bad input{border-color:#c9483b}
+.fact2{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.fact2 .btn{cursor:pointer}
+.fstat{font-size:15px;color:var(--soft)}
+.fstat.err{color:#c9483b;font-weight:600}
+.fstat button{font:inherit;font-family:"Noto Sans Thai";font-size:14px;margin-inline-start:6px;border:2px solid var(--blue);background:none;color:var(--blue);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:36px}
+/* contact / footer */
+.contact{background:var(--butter2);position:relative}
+.wave{display:block;width:100%;height:60px;color:var(--butter2);background:var(--bg)}
+.wave path{animation:wv 6s ease-in-out infinite alternate}
+@keyframes wv{to{transform:translateX(-60px)}}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{color:var(--blue)}
+.contact .wrap>div>p{margin-top:14px;color:var(--soft);font-size:17px}
+.rows{display:grid;gap:14px;position:sticky;top:96px}
+.row{display:flex;gap:16px;align-items:center;background:var(--milk);border-radius:22px;padding:16px 20px;text-decoration:none;border:2px solid transparent;transition:.2s}
+a.row:hover{border-color:var(--blue);transform:translateX(4px)}
+.row svg{width:44px;height:44px;flex:none}
+.row small{display:block;color:var(--soft);font-size:14px}
+.row b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+footer{background:var(--blue-deep);color:#c9d0ea;font-size:14px;padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:root[data-theme=dark] footer{background:#0a1228}
+
+/* entrance */
+.hero .copy>*{animation:up .8s cubic-bezier(.2,.8,.2,1.2) both}
+.hero .copy>*:nth-child(2){animation-delay:.12s}.hero .copy>*:nth-child(3){animation-delay:.22s}.hero .copy>*:nth-child(4){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@supports (animation-timeline:view()){
+ .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+ @keyframes rv{from{opacity:.25;transform:translateY(40px) scale(.96)}}
+}
+.nb{display:inline-block;max-width:100%}
+a:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><img src="img/logo.webp" alt="Center Milk เซ็นเตอร์มิลค์" width="988" height="436"></a>
+  <nav aria-label="เมนูหลัก">
+   <a href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#products">ผลิตภัณฑ์</a><a href="#uses">เกล็ดความรู้</a><a href="#shipping">การจัดส่ง</a><a href="#branches">สาขา</a><a href="#contact">ติดต่อเรา</a>
+  </nav>
+  <a class="call" href="tel:0892558436"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>089-255-8436</a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="copy">
+  <h1><img class="hlogo" src="img/logo.webp" alt="Center Milk เซ็นเตอร์มิลค์" width="988" height="436"></h1>
+  <div class="tag">นมสดคุณภาพ เต็มถุง</div>
+  <p class="lead">นมสดแท้ 100% ทั้งน้ำนมดิบและนมต้มสุก รับตรงจากเกษตรกร ทุกเช้า-เย็น ไม่ผ่านคนกลาง ขายทั้งราคาส่งและปลีก</p>
+  <div class="btns"><a class="btn" href="#products">ดูผลิตภัณฑ์</a><a class="btn alt" href="#contact">ติดต่อสั่งซื้อ</a></div>
+ </div>
+ <div class="scene">
+  <svg id="farm" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-label="ฟาร์มโคนม มีวัวกำลังกินหญ้า โรงนา และกังหันลม">
+   <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="var(--sun)" stop-opacity=".7"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+    <symbol id="cl" viewBox="0 0 200 80"><path d="M30 70a28 28 0 0 1 4-55 36 36 0 0 1 66-8 30 30 0 0 1 52 14 26 26 0 0 1 18 49z" fill="#fff" opacity=".92"/></symbol>
+    <g id="cowbody">
+     <g class="tail"><path d="M30 52 C14 60 10 82 12 100" stroke="#2b2b33" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 96 q6 18 12 0 q-6 -6 -12 0z" fill="#2b2b33"/></g>
+     <rect x="44" y="96" width="14" height="42" rx="6" fill="#e9e4dc"/><rect x="132" y="96" width="14" height="42" rx="6" fill="#e9e4dc"/>
+     <rect x="58" y="96" width="15" height="44" rx="6" fill="#fff"/><rect x="146" y="96" width="15" height="44" rx="6" fill="#fff"/>
+     <rect x="56" y="132" width="19" height="9" rx="3" fill="#2b2b33"/><rect x="144" y="132" width="19" height="9" rx="3" fill="#2b2b33"/>
+     <rect x="28" y="40" width="148" height="72" rx="36" fill="#fff"/>
+     <path d="M28 76 a36 36 0 0 0 36 36 h112 v-14 a120 60 0 0 1 -148 -22z" fill="#e3ded6"/>
+     <path d="M60 42 c18 -4 30 10 22 26 c-8 14 -30 8 -34 -4 c-3 -10 2 -20 12 -22z" fill="#2b2b33"/>
+     <path d="M120 50 c14 -6 30 2 28 18 c-2 12 -20 16 -30 8 c-8 -6 -6 -22 2 -26z" fill="#2b2b33"/>
+     <path d="M96 92 c8 -4 18 0 18 8 c0 6 -10 10 -18 6 z" fill="#2b2b33"/>
+     <ellipse cx="108" cy="114" rx="16" ry="9" fill="#f4a9b8"/>
+     <g class="head">
+      <path d="M164 46 l10 -14 l6 16z" fill="#f0d9a8"/><path d="M196 44 l10 -14 l2 18z" fill="#f0d9a8"/>
+      <ellipse cx="158" cy="56" rx="14" ry="7" fill="#2b2b33" transform="rotate(-20 158 56)"/>
+      <rect x="166" y="40" width="44" height="58" rx="22" fill="#fff"/>
+      <path d="M170 44 c10 -6 22 -2 24 8 c-8 6 -18 6 -24 -8z" fill="#2b2b33"/>
+      <ellipse cx="190" cy="88" rx="24" ry="16" fill="#f4a9b8"/>
+      <circle cx="182" cy="88" r="3" fill="#b5657a"/><circle cx="198" cy="88" r="3" fill="#b5657a"/>
+      <circle cx="178" cy="62" r="4" fill="#1c1c22"/><circle cx="202" cy="62" r="4" fill="#1c1c22"/>
+      <circle cx="179" cy="61" r="1.3" fill="#fff"/><circle cx="203" cy="61" r="1.3" fill="#fff"/>
+     </g>
+    </g>
+   </defs>
+
+   <!-- sun / moon -->
+   <g transform="translate(1080 120)">
+    <circle r="190" fill="url(#glow)"/>
+    <g class="rays day"><g stroke="var(--sun)" stroke-width="6" stroke-linecap="round" opacity=".7">
+     <path d="M0-92v-22M0 92v22M-92 0h-22M92 0h22M65-65l16-16M-65 65l-16 16M65 65l16 16M-65-65l-16-16"/></g></g>
+    <circle r="66" fill="var(--sun)"/>
+    <circle class="night" cx="26" cy="-14" r="58" fill="var(--sky1)" opacity=".9"/>
+   </g>
+   <g class="night" fill="#fff"><circle cx="200" cy="60" r="2"/><circle cx="420" cy="30" r="1.6"/><circle cx="620" cy="90" r="2.2"/><circle cx="820" cy="40" r="1.5"/><circle cx="1300" cy="70" r="2"/><circle cx="960" cy="230" r="1.4"/></g>
+
+   <use href="#cl" class="cloud" x="0" y="40" width="200" height="80" style="animation-duration:70s;animation-delay:-20s"/>
+   <use href="#cl" class="cloud" x="0" y="130" width="140" height="56" style="animation-duration:95s;animation-delay:-60s"/>
+   <use href="#cl" class="cloud" x="0" y="20" width="110" height="44" style="animation-duration:80s;animation-delay:-5s;opacity:.7"/>
+
+   <!-- hills -->
+   <path d="M0 330 L120 250 L210 300 L360 190 L470 270 L560 230 L700 300 L860 200 L980 280 L1100 220 L1250 290 L1400 230 V520 H0z" fill="var(--hill1)"/>
+   <path d="M360 190 L400 220 L380 230 L330 212z M860 200 L900 232 L874 240 L830 222z" fill="#fff" opacity=".6"/>
+   <path d="M0 360 C200 300 360 330 520 320 C720 306 900 270 1100 300 C1250 320 1340 300 1400 290 V520 H0z" fill="var(--hill2)"/>
+   <path d="M0 380 C260 340 520 360 760 350 C1000 340 1200 330 1400 345 V520 H0z" fill="var(--grass1)"/>
+
+   <!-- trees -->
+   <g class="sway"><rect x="168" y="340" width="10" height="30" fill="#7a5233"/><circle cx="173" cy="330" r="26" fill="var(--grass3)"/></g>
+   <g class="sway" style="animation-delay:-1s"><rect x="236" y="345" width="8" height="24" fill="#7a5233"/><circle cx="240" cy="338" r="19" fill="var(--grass2)"/></g>
+
+   <!-- farmhouse + barn -->
+   <g transform="translate(800 268)">
+    <path d="M0 50 L60 6 L120 50z" fill="#e47a3a"/><rect x="10" y="48" width="100" height="62" fill="#f4ecd8"/>
+    <rect x="22" y="62" width="14" height="22" fill="#8a7055"/><rect x="84" y="62" width="14" height="22" fill="#8a7055"/><rect x="52" y="74" width="18" height="36" fill="#9b6b3f"/>
+   </g>
+   <g transform="translate(960 232)">
+    <path d="M-8 60 L30 10 L130 10 L168 60z" fill="#5b5566"/>
+    <rect x="0" y="58" width="160" height="96" fill="var(--barn)"/>
+    <rect x="0" y="58" width="160" height="8" fill="#000" opacity=".15"/>
+    <rect x="56" y="22" width="48" height="28" fill="#f4ecd8"/><path d="M56 22 l48 28 M104 22 l-48 28" stroke="var(--barn)" stroke-width="4"/>
+    <rect x="50" y="92" width="60" height="62" fill="#f4ecd8"/><path d="M50 92 l60 62 M110 92 l-60 62" stroke="var(--barn)" stroke-width="6"/>
+    <rect x="14" y="80" width="24" height="24" fill="#f4ecd8"/><rect x="122" y="80" width="24" height="24" fill="#f4ecd8"/>
+   </g>
+   <!-- windmill -->
+   <g transform="translate(1210 240)">
+    <path d="M-4 0 L-30 170 M4 0 L30 170 M-22 110 L22 110 M-16 60 L16 60 M-26 140 L26 140" stroke="#8a6a52" stroke-width="5" fill="none"/>
+    <g class="blades">
+     <g fill="#a3866e"><path d="M0 0 L-8 -70 L8 -70z"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(45)"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(90)"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(135)"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(180)"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(225)"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(270)"/><path d="M0 0 L-8 -70 L8 -70z" transform="rotate(315)"/></g>
+     <circle r="70" fill="none" stroke="#8a6a52" stroke-width="3"/>
+    </g>
+    <circle r="9" fill="#6a4e3a"/>
+   </g>
+
+   <!-- fore grass -->
+   <path d="M0 420 C300 390 600 410 900 400 C1100 394 1250 390 1400 398 V520 H0z" fill="var(--grass2)"/>
+   <path d="M0 470 C300 450 700 466 1000 456 C1200 450 1320 452 1400 456 V520 H0z" fill="var(--grass3)"/>
+   <g fill="var(--grass3)" class="sway"><path d="M600 410 l4 -18 l4 18z M640 406 l3 -14 l3 14z M1330 402 l4 -16 l4 16z M90 430 l4 -18 l4 18z"/></g>
+
+   <!-- cows -->
+   <g class="cow" transform="translate(470 300) scale(.95)">
+    <ellipse cx="100" cy="142" rx="90" ry="10" fill="#000" opacity=".12"/>
+    <use href="#cowbody"/>
+   </g>
+   <g class="cow" transform="translate(110 350) scale(1.2)" style="--d:-1.2s">
+    <ellipse cx="100" cy="142" rx="90" ry="10" fill="#000" opacity=".12"/>
+    <use href="#cowbody"/>
+   </g>
+   <g class="cow" transform="translate(1290 360) scale(-.9 .9)">
+    <ellipse cx="100" cy="142" rx="90" ry="10" fill="#000" opacity=".12"/>
+    <use href="#cowbody"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band journey" id="story">
+ <div class="wrap">
+  <div class="intro rv">
+   <h2>จากฟาร์ม ถึงถุง ไม่ผ่านคนกลาง</h2>
+   <p>นมสดเซ็นเตอร์มิลค์ เป็นนมสดแท้ๆ จากฟาร์ม <em>รับจากเกษตรกรโดยตรง ทุกเช้า-เย็น</em> ไม่มีการดึงไขมันออก และไม่ผ่านกระบวนการแปรรูปใดๆ ให้ความรู้สึกนมสดจริงๆ หอมมัน หน้านมเยอะ</p>
+  </div>
+  <div class="steps">
+   <div class="pipe" aria-hidden="true"></div>
+   <div class="step rv"><div class="ico"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="12" fill="#f6c453"/><g stroke="#f6c453" stroke-width="4" stroke-linecap="round"><path d="M32 10v6M32 52v6M8 34h6M50 34h6M15 17l4 4M45 47l4 4M15 51l4-4M45 21l4-4"/></g></svg></div><h3>รับนมตอนเช้า</h3><p>รับน้ำนมจากเกษตรกรในพื้นที่ โดยตรงทุกเช้า</p></div>
+   <div class="step rv"><div class="ico"><svg viewBox="0 0 64 64"><path d="M40 12a22 22 0 1 0 14 34A20 20 0 0 1 40 12z" fill="#3150a8"/><circle cx="18" cy="16" r="2" fill="#f6c453"/><circle cx="50" cy="22" r="1.6" fill="#f6c453"/></svg></div><h3>และตอนเย็น</h3><p>รอบเย็นอีกครั้ง ได้นมสดใหม่ ทุกวัน</p></div>
+   <div class="step rv"><div class="ico"><svg viewBox="0 0 64 64"><path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6z" fill="#fff" stroke="#22397d" stroke-width="3"/><path d="M22 42a10 10 0 0 0 10 10" stroke="#9db3ff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="32" y="44" font-family="Noto Sans Thai" font-size="11" text-anchor="middle" fill="#22397d">Full</text></svg></div><h3>ไม่ดึงไขมันออก</h3><p>นม Full Fat เต็มๆ หอมมัน หน้านมเยอะ</p></div>
+   <div class="step rv"><div class="ico"><svg viewBox="0 0 64 64"><path d="M20 18c0-4 4-6 6-4l2 3 2-3c2-2 6 0 6 4v0" fill="none" stroke="#22397d" stroke-width="3"/><path d="M16 20h32l-3 34a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z" fill="#fff" stroke="#22397d" stroke-width="3"/><rect x="20" y="32" width="24" height="12" rx="3" fill="#3150a8"/><text x="32" y="41.5" font-family="Noto Sans Thai" font-size="8" text-anchor="middle" fill="#fff">นมสด</text></svg></div><h3>คุณภาพเต็มถุง</h3><p>ไม่ผ่านกระบวนการแปรรูปใดๆ บรรจุถุงส่งถึงมือคุณ</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <div class="ahead">
+   <div class="rv">
+    <h2>บริษัท ศูนย์รับน้ำนมดิบ ดอนกระเบื้อง จำกัด</h2>
+    <p>ตั้งอยู่ที่ 174 ม.2 ต.ดอนกระเบื้อง อ.โพธาราม จ.ราชบุรี เปิดดำเนินกิจการเมื่อวันที่ 1 มีนาคม 2550 เพื่อรวบรวมน้ำนมดิบจากเกษตรกรในพื้นที่ จ.ราชบุรี ผ่านการควบคุมและตรวจสอบคุณภาพ เพื่อส่งต่อไปยังโรงงาน ร้านค้า เพื่อเป็นวัตถุดิบในการผลิตสินค้า</p>
+   </div>
+   <div class="facts">
+    <div class="fact rv"><b>2550</b><span>เปิดดำเนินกิจการ 1 มีนาคม</span></div>
+    <div class="fact rv"><b>2551</b><span>เปิดเลี้ยงวัว ที่เซ็นเตอร์มิลค์ฟาร์ม</span></div>
+    <div class="fact rv"><b>3 ไร่+</b><span>เนื้อที่ฟาร์ม</span></div>
+    <div class="fact rv"><b>เช้า-เย็น</b><span>รับน้ำนมจากเกษตรกรทุกวัน</span></div>
+   </div>
+  </div>
+  <div class="strip" id="costrip"></div>
+  <div class="farm">
+   <div class="fcard rv">
+    <h3>เซ็นเตอร์มิลค์ฟาร์ม</h3>
+    <p>ตั้งอยู่ที่ 174/2 หมู่ 2 ต.ดอนกระเบื้อง อ.โพธาราม จ.ราชบุรี เปิดเลี้ยงวัวในปี 2551 บนเนื้อที่กว่า 3 ไร่ เพื่อรองรับการพัฒนาสายพันธุ์ และระบบรีดที่ทันสมัยของเราเอง เพื่อให้ได้น้ำนมที่มีคุณภาพ</p>
+   </div>
+   <figure class="fsign rv"><img src="img/farm-sign.jpg" alt="ป้าย Center Milk @CENTERMILK หน้าฟาร์ม" width="1000" height="678" loading="lazy"></figure>
+  </div>
+  <div class="strip" id="farmstrip"></div>
+ </div>
+</section>
+
+<section class="band products" id="products">
+ <div class="wrap">
+  <div class="head2 rv">
+   <h2>ผลิตภัณฑ์ของเรา</h2>
+   <p>นมสดราคาส่งและปลีก สำหรับร้านค้า ร้านเครื่องดื่ม เบเกอรี่ และผู้ผลิต</p>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band uses" id="goodfor">
+ <div class="wrap">
+  <div class="rv">
+   <p class="bigq">“นมสด สด คุณภาพเต็มถุง”</p>
+   <p>เป็นนมที่ไม่ได้มีการดึงไขมันออก เหมาะกับการนำไปเป็นวัตถุดิบหลักในการผลิตสินค้า และใช้ชงเครื่องดื่มเพิ่มความหอมมัน</p>
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+</section>
+
+<section class="band gallery">
+ <div class="wrap">
+  <figure class="ph rv b1"><img src="img/banner.jpg" alt="นมสดแท้ 100% เซ็นเตอร์มิลค์ สดจากฟาร์ม" width="1040" height="694" loading="lazy"></figure>
+  <figure class="ph rv b2"><img src="img/poster.jpg" alt="โปสเตอร์ Center Milk Farm To Factory" width="690" height="980" loading="lazy"></figure>
+ </div>
+</section>
+
+<section class="band know" id="uses">
+ <div class="wrap">
+  <div class="shiphead rv">
+   <h2>เกล็ดความรู้</h2>
+   <p>ความแตกต่างระหว่างนมดิบ นมต้มสุก และนมพาสเจอร์ไรส์ พร้อมวิธีเก็บรักษาและวิธีต้มนม</p>
+  </div>
+  <div class="kcards" id="kcards"></div>
+  <div class="kblock rv">
+   <figure class="kpic"><img src="img/storage.jpg" alt="ถังน้ำแข็งสำหรับเก็บนม Center Milk" width="690" height="690" loading="lazy"></figure>
+   <div><h3>วิธีเก็บรักษานมดิบและนมต้มสุก</h3><ul class="klist" id="kstore"></ul></div>
+  </div>
+  <div class="kblock rev rv">
+   <figure class="kpic"><img src="img/boil.jpg" alt="หม้อต้มนมบนเตาแก๊ส" width="690" height="690" loading="lazy"></figure>
+   <div><h3>วิธีต้มนม</h3><ol class="ksteps" id="kboil"></ol></div>
+  </div>
+ </div>
+</section>
+
+
+
+<section class="band about old">
+ <div class="wrap">
+  <div class="rv">
+   <h2>ศูนย์รับน้ำนมดิบ ดอนกระเบื้อง</h2>
+   <p>Center Milk โดยบริษัท ศูนย์รับน้ำนมดิบดอนกระเบื้อง จำกัด รับน้ำนมจากเกษตรกรโคนมโดยตรง ที่ ต.ดอนกระเบื้อง อ.โพธาราม จ.ราชบุรี แล้วส่งต่อเป็นนมสดคุณภาพเต็มถุง</p>
+  </div>
+  <div class="facts">
+   <div class="fact rv"><b>100%</b><span>นมสดแท้</span></div>
+   <div class="fact rv"><b>2 รอบ</b><span>รับนมทุกวัน เช้า-เย็น</span></div>
+   <div class="fact rv"><b>Full Fat</b><span>ไม่ดึงไขมันออก</span></div>
+   <div class="fact rv"><b>ส่ง & ปลีก</b><span>ขายทั้งราคาส่งและปลีก</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ship" id="shipping">
+ <div class="wrap">
+  <div class="shiphead rv">
+   <h2>การจัดส่ง</h2>
+   <p>รถจัดส่ง 3 แบบ ตั้งแต่รถห้องเย็น 2 ตัน ไปจนถึงรถแทงค์ 8 ตัน เลือกได้ตามปริมาณที่ต้องการ</p>
+  </div>
+  <div class="road" aria-hidden="true"><svg class="vroom" viewBox="0 0 120 56"><rect x="2" y="8" width="70" height="34" rx="5" fill="#fff" stroke="#22397d" stroke-width="3"/><text x="37" y="30" text-anchor="middle" font-family="Noto Sans Thai" font-size="11" fill="#22397d">Center Milk</text><path d="M72 18h22l14 14v10H72z" fill="#f6c453" stroke="#22397d" stroke-width="3" stroke-linejoin="round"/><path d="M78 22h14l8 9H78z" fill="#9fdcee"/><circle cx="22" cy="46" r="8" fill="#1c2340"/><circle cx="22" cy="46" r="3" fill="#fff"/><circle cx="92" cy="46" r="8" fill="#1c2340"/><circle cx="92" cy="46" r="3" fill="#fff"/></svg></div>
+  <div class="trucks" id="trucks"></div>
+ </div>
+</section>
+
+<section class="band branches" id="branches">
+ <div class="wrap">
+  <div class="shiphead rv">
+   <h2>สาขาและตัวแทนจำหน่าย</h2>
+   <p>ซื้อนมสด Center Milk ได้ที่ตัวแทนจำหน่าย ทั้งในกรุงเทพฯ ปริมณฑล และต่างจังหวัด</p>
+  </div>
+  <div class="tblwrap rv" id="brlist"></div>
+ </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 30 C180 0 360 60 600 30 C840 0 1020 60 1260 30 C1380 15 1440 20 1560 30 V60 H-60z" fill="currentColor"/></svg>
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div class="rv">
+   <h2>ติดต่อเรา</h2>
+   <p>โทรหรืออีเมลมาสั่งซื้อ และสอบถามรายละเอียดการจัดส่งได้เลย เปิด จ.-ส. เวลา 8:00-17:00 น.</p>
+   <form class="cform" id="cform" novalidate>
+    <p class="fnote">ติดต่อเราเกี่ยวกับสิ่งที่เกี่ยวข้องกับบริษัทหรือบริการของเรา เราจะพยายามติดต่อกลับโดยเร็วที่สุด</p>
+    <div class="fg"><label for="f-name">ชื่อของคุณ <i>*</i></label><input id="f-name" name="name" required autocomplete="name"></div>
+    <div class="fg"><label for="f-phone">หมายเลขโทรศัพท์</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="fg"><label for="f-email">อีเมลของคุณ <i>*</i></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="fg"><label for="f-company">บริษัทของคุณ</label><input id="f-company" name="company" autocomplete="organization"></div>
+    <div class="fg full"><label for="f-subject">หัวข้อ <i>*</i></label><input id="f-subject" name="subject" required></div>
+    <div class="fg full"><label for="f-msg">คำถามของคุณ</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
+    <div class="full fact2"><button class="btn" type="submit" id="f-send">ส่งข้อความ</button><span class="fstat" id="f-stat" role="status"></span></div>
+   </form>
+  </div>
+  <div class="rows">
+   <a class="row rv" href="tel:0892558436"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#3150a8"/><path d="M15 19a14 14 0 0 0 10 10l3-3c.3-.3.7-.4 1-.2 1 .4 2.2.6 3.4.6.5 0 1 .4 1 1v3.4c0 .6-.5 1-1 1A18 18 0 0 1 11 13.6c0-.5.4-1 1-1h3.4c.6 0 1 .5 1 1 0 1.2.2 2.4.6 3.4.1.4 0 .8-.2 1z" fill="#fff"/></svg><span><small>โทรศัพท์</small><b>089-255-8436</b></span></a>
+   <a class="row rv" href="mailto:dkb_2006@hotmail.com"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#f6c453"/><rect x="11" y="14" width="22" height="16" rx="3" fill="#fff"/><path d="M12 16l10 8 10-8" stroke="#1c2340" stroke-width="2" fill="none"/></svg><span><small>อีเมล</small><b>dkb_2006@hotmail.com</b></span></a>
+   <div class="row rv"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#c9483b"/><path d="M22 10a8 8 0 0 0-8 8c0 6 8 15 8 15s8-9 8-15a8 8 0 0 0-8-8z" fill="#fff"/><circle cx="22" cy="18" r="3" fill="#c9483b"/></svg><span><small>ที่อยู่</small><b>174 หมู่ 2 ต.ดอนกระเบื้อง อ.โพธาราม จ.ราชบุรี 70120</b></span></div>
+  </div>
+ </div>
+</section>
+<footer><span>© Center Milk เซ็นเตอร์มิลค์ · บริษัท ศูนย์รับน้ำนมดิบดอนกระเบื้อง จำกัด</span><span>นมสดคุณภาพ จากราชบุรี</span></footer>
+
+<script>
+{
+const T=['นมสดแท้ 100%','น้ำนมดิบ','นมต้มสุก','รับตรงจากเกษตรกร ทุกเช้า-เย็น','Full Fat','ราคาส่ง & ปลีก','คุณภาพเต็มถุง'];
+const row=T.map(t=>`<span>${t}</span>`).join('');
+document.getElementById('track').innerHTML=row+row;
+
+const P=[
+ {n:'น้ำนมดิบ',s:'5 กิโลกรัม',d:'นมสดแท้จากฟาร์ม ไม่ดึงไขมันออก เหมาะเป็นวัตถุดิบหลัก สำหรับชีส โยเกิร์ต และเบเกอรี่',a:'product-raw.jpg'},
+ {n:'นมต้มสุก',s:'5 กิโลกรัม',d:'นมสดต้มสุก หอมมัน หน้านมเยอะ เหมาะกับเมนูชงต่างๆ และขนมหวาน',a:'boiled-milk.jpg'},
+ {n:'ปานีร์ (Ricotta cheese)',s:'ชีสสด',d:'ชีสสดจากนม ใช้ได้ทั้งอาหารคาวและของหวาน',a:'paneer.jpg'},
+ {n:'โยเกิร์ต',s:'1 กิโลกรัม',d:'โยเกิร์ตจากนม ทานคู่ผลไม้หรือใช้ทำขนมได้',a:'yogurt.jpg'}
+];
+document.getElementById('grid').innerHTML=P.map(p=>`<article class="card rv"><div class="art"><img src="img/${p.a}" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><span class="size">${p.s}</span><p>${p.d}</p></article>`).join('');
+
+const fig=(id,a)=>document.getElementById(id).innerHTML=a.map(([f,t])=>`<figure class="rv"><img src="img/${f}" alt="${t}" loading="lazy"></figure>`).join('');
+fig('costrip',[['co-lab.jpg','เจ้าหน้าที่ตรวจสอบคุณภาพน้ำนมในห้องแล็บ'],['co-pour.jpg','เทน้ำนมดิบจากถังของเกษตรกร'],['co-tanks.jpg','ถังเก็บน้ำนมขนาดใหญ่'],['co-staff.jpg','เจ้าหน้าที่หน้าจุดรับน้ำนม']]);
+fig('farmstrip',[['farm-cows.jpg','วัวในโรงเรือนเซ็นเตอร์มิลค์ฟาร์ม'],['farm-buckets.jpg','ถังรีดนม Center Milk'],['farm-barn.jpg','โรงเรือนเลี้ยงวัว'],['farm-parlour.jpg','ระบบรีดนม']]);
+const KC=[
+ ['raw-milk.jpg','','นมสด (นมดิบ)','ต้องต้มก่อนทาน',['นมสด (นมดิบ) คือ นมวัวแท้ 100% ที่ไม่ได้ผ่านกระบวนการแปรรูปใดๆ','เก็บได้ 3-5 วัน ที่อุณหภูมิ 2-4 องศา','ไม่มีการดึงไขมันออก (Full Fat)','ยังทานไม่ได้','ต้องต้มให้สุกก่อนทาน','ถ้าต้มสุกแล้ว จะมีหน้านมและกลิ่นหอมนมสด']],
+ ['boiled-milk.jpg','','นมต้มสุก','พร้อมทาน',['นมต้มสุก คือ นมวัวแท้ 100% ที่ผ่านการต้มให้สุกแล้ว','เก็บได้ 5-7 วัน ที่อุณหภูมิ 2-4 องศา','ไม่มีการดึงไขมันออก (Full Fat)','พร้อมทาน มีรสจืด','ใช้แทนนมพาสเจอร์ไรส์ได้','ไม่ผ่านกระบวนการโฮโมจีไนซ์','เมื่ออุ่นแล้ว จะมีหน้านมและกลิ่นหอมนมสด','ถ้าต้องการใส่ส่วนผสมอื่น แค่อุ่นนมให้ร้อน เพื่อทำให้ส่วนผสมละลาย']],
+ ['pasteurized.jpg','fit','นมพาสเจอร์ไรส์','พร้อมทาน',['นมพาสเจอร์ไรส์ คือ นมสดแท้ หรือนมที่ได้จากการเอาส่วนประกอบของนมสดที่ได้แยกออกแล้ว นำมาผสมกันใหม่ ให้มีลักษณะเช่นเดียวกับนมสด','พร้อมทาน มีรสจืด','ผ่านกระบวนการโฮโมจีไนซ์','ไม่มีหน้านม กลิ่นหอมนมสดน้อย']]];
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('kcards').innerHTML=KC.map(([i,f,t,g,b])=>`<article class="kc rv"><div class="pic ${f}"><img src="img/${i}" alt="${t}" loading="lazy"></div><div class="tx"><h3>${t}</h3><span class="tag2">${g}</span><ul class="klist">${li(b)}</ul></div></article>`).join('');
+document.getElementById('kstore').innerHTML=li(['เก็บที่อุณหภูมิ 2-4 องศา ในถังน้ำแข็ง + ใส่น้ำแข็งเล็กน้อย หรือตู้แช่','ไม่ควรเก็บในตู้เย็นบ้าน เพราะการเปิด-ปิด ตู้เย็นบ่อยๆ ทำให้อุณหภูมิไม่คงที่ ทำให้นมเสียเร็ว','สามารถเก็บไว้ในช่องแช่แข็งได้ เก็บได้ประมาณ 3 อาทิตย์','นมดิบ เก็บได้ประมาณ 3-5 วัน','นมต้ม เก็บได้ประมาณ 5-7 วัน']);
+document.getElementById('kboil').innerHTML=li(['เตรียมหม้อ 2 ใบ ใบใหญ่ และใบเล็ก','นำน้ำใส่หม้อใบใหญ่ แล้วต้มน้ำให้เดือด','นำนมดิบใส่หม้อใบเล็ก แล้วตั้งทิ้งไว้ในหม้อใบใหญ่','ใช้ไฟปานกลาง','นมเริ่มสุก โดยสังเกตจากหน้านม']);
+const BR=[['ตัวแทนจำหน่ายในเขตกรุงเทพและปริมณฑล',[
+ ['นนทบุรี','ตรงข้าม ร.ร.สตรีนนทบุรี ซ.พิบูลย์สงคราม 2','','คุณป้อ','089-255-8436','@centermilk.bkk','09.00 น. - 18.00 น.','ปิดทุกวันอาทิตย์'],
+ ['รังสิต','ตลาดรังสิต','','คุณเกียง','089-689-2937','089-689-2937','07.00 น. - 18.00 น.','เปิดทุกวัน'],
+ ['กาญจนาภิเษก','แยกเดอะมอลล์บางแค ร้าน FBB Bakery','มีบริการส่ง ตจว.','คุณกฤต','083-065-4536','083-065-4536','07.00 น. - 18.00 น.','เปิดทุกวัน'],
+ ['อ้อมน้อย','พุทธมณฑลสาย 5 หมู่บ้านชุมชนศิวรัตน์ 3','','คุณต่าย','089-818-5194','089-818-5194','เปิดหลัง 17.00 น.',''],
+ ['นวมินทร์ 54','หลังปั๊มเชลล์ มี 7-11 หน้าปากซอย','','คุณแต๊บ','080-559-3554','tabbat','08.00 น. - 22.00 น.','']]],
+ ['ตัวแทนจำหน่ายต่างจังหวัด',[
+ ['แม่กลอง','ตึกไลฟ์บิส ปากทางเข้า ร.ร.ล้อมรัก','','คุณนันท์','088-458-7474','','09.00 น. - 17.00 น.','ปิดทุกวันพุธ'],
+ ['นครปฐม','ไม่มีหน้าร้าน','','คุณเลข','086-166-6662','','08.00 น.',''],
+ ['บางปะกง','ร้านนมสดปะล่ะ','','คุณหนึ่ง','095-865-3895','095-865-3895','08.00 น. - 21.00 น.',''],
+ ['ราชบุรี','วัดดอนกระเบื้อง อ.โพธาราม (ซื้อสินค้าหน้าโรงงาน)','','คุณปู','089-255-8436','@ith6514r','08.00 น. - 17.00 น.','ปิดทุกวันอาทิตย์']]]];
+const IC={p:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#f6c453"/><circle cx="14" cy="11" r="4.5" fill="#1c2340"/><path d="M6 22a8 6 0 0 1 16 0z" fill="#1c2340"/></svg>',
+ t:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#3150a8"/><path d="M9.5 12a10 10 0 0 0 6.5 6.5l2-2c.2-.2.5-.3.7-.2.8.3 1.6.4 2.4.4.4 0 .7.3.7.7v2.3c0 .4-.3.7-.7.7A12 12 0 0 1 7 8.7c0-.4.3-.7.7-.7H10c.4 0 .7.3.7.7 0 .8.1 1.6.4 2.4.1.2 0 .5-.2.7z" fill="#fff"/></svg>',
+ l:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#06c755"/><path d="M14 7c-4.4 0-8 2.8-8 6.3 0 3.1 2.8 5.7 6.6 6.2.6.1.4.9.3 1.5 0 .3.3.5.6.3 2.2-1.3 5.2-3.5 6.8-5.4.9-1 1.7-1.9 1.7-2.6C22 9.8 18.4 7 14 7z" fill="#fff"/></svg>'};
+let bn=0;
+document.getElementById('brlist').innerHTML='<div class="bhead"><span>ศูนย์จำหน่าย</span><span>สถานที่สังเกต</span><span>เวลาเปิด-ปิดร้าน</span><span></span></div>'+BR.map(([g,rows])=>`<div class="bgrp">${g}</div>`+rows.map(([c,l,hot,n,t,id,h,note])=>`<details class="brow"><summary><span class="bname"><span class="num">${++bn}</span><span>${c}</span></span><span class="bloc">${l}${hot?`<small>(${hot})</small>`:''}</span><span class="btime">${h}${note?`<small>(${note})</small>`:''}</span><span class="bbtn">ข้อมูลติดต่อ</span></summary><div class="bc"><div class="chipc">${IC.p}<span><small>ผู้ติดต่อ</small><b>${n}</b></span></div><a class="chipc" href="tel:${t.replace(/-/g,'')}">${IC.t}<span><small>โทรศัพท์</small><b>${t}</b></span></a>${id?`<div class="chipc">${IC.l}<span><small>ID Line</small><b>${id}</b></span></div>`:''}</div></details>`).join('')).join('');
+const TR=[
+ ['truck-cold.jpg','2 ตัน','รถห้องเย็น ควบคุมอุณหภูมิ','เหมาะสำหรับผู้ที่ต้องการให้จัดส่งได้ทันที จัดส่งเร็ว'],
+ ['truck-6w.jpg','4 ตัน','รถบรรทุก 6 ล้อ','จัดส่งนมจากโรงงาน ไปยังตัวแทนจำหน่ายใน กทม.'],
+ ['truck-tank.jpg','8 ตัน','รถแทงค์ ควบคุมอุณหภูมิ จัดส่งแบบน้ำ','เหมาะสำหรับโรงงาน ที่มีความต้องการใช้นมในปริมาณมาก']];
+document.getElementById('trucks').innerHTML=TR.map(([i,c,t,d])=>`<article class="truck rv"><div class="pic"><img src="img/${i}" alt="${t}" loading="lazy"><span class="cap">${c}</span></div><div class="tx"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+const U=[
+ ['ชีส','<path d="M8 44 L56 24 L56 50 L8 50z" fill="#f6c453" stroke="#22397d" stroke-width="2.5"/><path d="M8 44 L40 18 L56 24" fill="#fde9b4" stroke="#22397d" stroke-width="2.5"/><circle cx="24" cy="44" r="3" fill="#e0a92e"/><circle cx="42" cy="40" r="4" fill="#e0a92e"/>'],
+ ['เมนูชงต่างๆ','<path d="M14 20 h32 l-4 36 h-24z" fill="#fff" stroke="#22397d" stroke-width="2.5"/><path d="M16 34 h28 l-2 20 h-24z" fill="#c8946a"/><path d="M16 30 h28" stroke="#fff" stroke-width="5"/><path d="M34 6 l-4 16" stroke="#3150a8" stroke-width="3" stroke-linecap="round"/>'],
+ ['เบเกอรี่','<path d="M8 40 q24 -30 48 0 q-24 14 -48 0z" fill="#e8b46a" stroke="#22397d" stroke-width="2.5"/><path d="M22 30 l4 10 M32 26 l0 12 M42 30 l-4 10" stroke="#b07a35" stroke-width="2.5" stroke-linecap="round"/>'],
+ ['ขนมหวาน','<path d="M12 36 h40 l-6 20 h-28z" fill="#3150a8"/><path d="M14 36 q4 -18 18 -18 q14 0 18 18z" fill="#fff" stroke="#22397d" stroke-width="2.5"/><circle cx="32" cy="14" r="5" fill="#c9483b"/>'],
+ ['โยเกิร์ต','<path d="M14 24 h36 l-4 32 h-28z" fill="#fff" stroke="#22397d" stroke-width="2.5"/><ellipse cx="32" cy="24" rx="18" ry="5" fill="#f4a9b8" stroke="#22397d" stroke-width="2.5"/><circle cx="26" cy="18" r="4" fill="#c9483b"/>'],
+ ['เต้าหู้นมสด','<path d="M10 28 l22 -10 l22 10 v18 l-22 10 l-22 -10z" fill="#fffaf0" stroke="#22397d" stroke-width="2.5"/><path d="M10 28 l22 10 l22 -10 M32 38 v18" stroke="#22397d" stroke-width="2.5" fill="none"/>']
+];
+document.getElementById('chips').innerHTML=U.map(([t,s])=>`<div class="chip rv"><svg viewBox="0 0 64 64">${s}</svg>${t}</div>`).join('');
+
+document.querySelectorAll('.cow .tail').forEach((t,i)=>t.style.animationDelay=(-i*.8)+'s');
+
+const hd=document.querySelector('header'),navs=[...document.querySelectorAll('nav a')],secs=[...new Set(navs.map(a=>a.getAttribute('href')))].map(h=>document.querySelector(h)).filter(Boolean);
+const pad=()=>document.documentElement.style.scrollPaddingTop=hd.offsetHeight+'px';
+const spy=()=>{const y=hd.offsetHeight+2;let cur=secs[0];for(const x of secs)if(x.getBoundingClientRect().top<=y)cur=x;if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id))};
+pad();spy();addEventListener('resize',()=>{pad();spy()});addEventListener('scroll',spy,{passive:true});
+const cf=document.getElementById('cform'),st=document.getElementById('f-stat');
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const v=n=>cf.elements[n].value.trim();let bad=[];
+ ['name','email','subject'].forEach(n=>{const ok=n==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(n)):!!v(n);cf.elements[n].parentElement.classList.toggle('bad',!ok);if(!ok)bad.push(n)});
+ if(bad.length){st.className='fstat err';st.textContent='กรุณากรอกช่องที่มีเครื่องหมาย * ให้ครบ';cf.elements[bad[0]].focus();return}
+ const body=`ชื่อ: ${v('name')}\nโทรศัพท์: ${v('phone')}\nอีเมล: ${v('email')}\nบริษัท: ${v('company')}\n\n${v('msg')}`;
+ const a=document.createElement('a');a.href='mailto:dkb_2006@hotmail.com?subject='+encodeURIComponent(v('subject'))+'&body='+encodeURIComponent(body);a.click();
+ st.className='fstat';st.textContent='กำลังเปิดแอปอีเมลพร้อมข้อความ ถ้าไม่เปิด ให้คัดลอกข้อความไปส่งที่ dkb_2006@hotmail.com';
+ const b=document.createElement('button');b.type='button';b.textContent='คัดลอกข้อความ';b.onclick=()=>navigator.clipboard.writeText('หัวข้อ: '+v('subject')+'\n'+body).then(()=>b.textContent='คัดลอกแล้ว',()=>b.textContent='คัดลอกไม่ได้');st.append(b)});
+const TH=/[\u0E00-\u0E7F]/,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>TH.test(n.nodeValue)&&!n.parentElement.closest('svg,script,style,.track')?1:2});
+const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const e=document.createElement('span');e.className='nb';e.textContent=t;f.append(e)});n.replaceWith(f)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
